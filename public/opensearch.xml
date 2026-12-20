@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/" xmlns:moz="http://www.mozilla.org/2006/browser/search/">
+  <ShortName>SMARTFORX</ShortName>
+  <LongName>SMARTFORX INTELLIGENT · C.E.O THE FOUNDER Search</LongName>
+  <Description>Search SMARTFORX INTELLIGENT at smartforxintelligent.com: Market Hub Mall (Supermarkets, Fashion, Electronics, 5-Star Hotels, Forex, Banks, Cinemas, Casino, Apartments, Cooking Academy, Boutique, Gym, Fuel), Smart Hospital Network, Church Activities, Broadcast Media, Band Music, and OMNI CORE.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <OutputEncoding>UTF-8</OutputEncoding>
+  <Image width="192" height="192" type="image/png">https://smartforxintelligent.com/pwa-192x192.png</Image>
+  <Url type="text/html" method="get" template="https://smartforxintelligent.com/#industries?q={searchTerms}" />
+  <Url type="application/rss+xml" method="get" template="https://smartforxintelligent.com/feed.xml" />
+  <moz:SearchForm>https://smartforxintelligent.com/#research-hub</moz:SearchForm>
+</OpenSearchDescription>

@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --sfx-bg-base: #06070B;
+  --sfx-aura-1: rgba(252, 211, 77, 0.14);
+  --sfx-aura-2: rgba(255, 255, 255, 0.06);
+  --sfx-aura-3: rgba(212, 175, 55, 0.1);
+  --sfx-accent: #D4AF37;
+  --sfx-accent-soft: rgba(212, 175, 55, 0.28);
+  --sfx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sfx-hairline: rgba(255, 255, 255, 0.08);
+  --sfx-hairline-strong: rgba(255, 255, 255, 0.14);
+  --sfx-surface-glass: rgba(8, 10, 17, 0.76);
+  --sfx-surface-elevated: rgba(11, 13, 21, 0.88);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+    font-family: var(--font-sans);
+    background-color: var(--sfx-bg-base, #06070B);
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+      radial-gradient(ellipse 80% 45% at 12% 0%, var(--sfx-aura-1, rgba(252, 211, 77, 0.14)), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 88% 8%, var(--sfx-aura-2, rgba(255, 255, 255, 0.06)), transparent 60%),
+      radial-gradient(ellipse 65% 40% at 50% 95%, var(--sfx-aura-3, rgba(212, 175, 55, 0.1)), transparent 65%);
+    background-size: 72px 72px, 72px 72px, 100% 100%, 100% 100%, 100% 100%;
+    color: #FFFFFF;
+    transition: background-color 0.45s var(--sfx-ease-out);
+  }
+
+  body {
+    background-color: transparent;
+    color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.35);
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(212, 175, 55, 0.72);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #06070B;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.48), rgba(255, 255, 255, 0.2));
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(252, 211, 77, 0.78), rgba(255, 255, 255, 0.42));
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: #FFFFFF;
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sfx-glass {
+  background-color: var(--sfx-surface-glass);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-color: var(--sfx-hairline);
+}
+
+.sfx-glass-elevated {
+  background-color: var(--sfx-surface-elevated);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border-color: var(--sfx-hairline-strong);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 24px 64px -24px rgba(0, 0, 0, 0.82);
+}
+
+.sfx-hairline-divider {
+  border-color: var(--sfx-hairline);
+}
+
+/* Unconditional protection for all animated images, logos, and media visuals across desktop & mobile */
+img,
+picture,
+video,
+[data-protected-media="true"],
+[data-protected-media="true"] * {
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+
+img:not([data-allow-pointer="true"]),
+svg[data-protected-svg="true"] {
+  pointer-events: none !important;
+}
+
+html.sfx-shield-active body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html.sfx-shield-active img,
+html.sfx-shield-active svg,
+html.sfx-shield-active canvas {
+  -webkit-user-drag: none;
+}
+
+html.sfx-shield-active input,
+html.sfx-shield-active textarea,
+html.sfx-shield-active select,
+html.sfx-shield-active option,
+html.sfx-shield-active [contenteditable="true"],
+html.sfx-shield-active [data-allow-copy="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@media print {
+  html.sfx-shield-active body {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes sfxKenBurns {
+  0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
+  50% { transform: scale(1.09) translate3d(-1.5%, -1%, 0); }
+}
+
+@keyframes sfxFloat {
+  0%, 100% { transform: scale(1.04) translate3d(0, -1%, 0); }
+  50% { transform: scale(1.09) translate3d(1.2%, 1.2%, 0); }
+}
+
+@keyframes sfxPanRight {
+  0%, 100% { transform: scale(1.05) translate3d(-1.8%, 0, 0); }
+  50% { transform: scale(1.1) translate3d(1.8%, -0.6%, 0); }
+}
+
+@keyframes sfxPanLeft {
+  0%, 100% { transform: scale(1.04) translate3d(1.8%, 0.6%, 0); }
+  50% { transform: scale(1.09) translate3d(-1.8%, -0.8%, 0); }
+}
+
+@keyframes sfxOrbitPulse {
+  0%, 100% { transform: scale(1.03) translate3d(-0.7%, 0.7%, 0) rotate(-0.3deg); }
+  50% { transform: scale(1.1) translate3d(1%, -0.8%, 0) rotate(0.3deg); }
+}
+
+@keyframes sfxCinematicParallax {
+  0%, 100% { transform: scale(1.04) translate3d(-1.4%, -1%, 0); }
+  50% { transform: scale(1.11) translate3d(1.4%, 0.8%, 0); }
+}
+
+@keyframes sfxHorizonSweep {
+  0%, 100% { transform: scale(1.05) translate3d(-2%, 0.4%, 0); }
+  50% { transform: scale(1.1) translate3d(2%, -0.5%, 0); }
+}
+
+@keyframes sfxPrismBreathe {
+  0%, 100% { transform: scale(1.02) translate3d(0, 0, 0) rotate(0.25deg); }
+  50% { transform: scale(1.09) translate3d(0.9%, -0.8%, 0) rotate(-0.25deg); }
+}
+
+@keyframes sfxAuroraDrift {
+  0%, 100% { transform: scale(1.03) translate3d(-1.6%, 0.8%, 0) rotate(-0.3deg); }
+  50% { transform: scale(1.1) translate3d(1.4%, -1.1%, 0) rotate(0.25deg); }
+}
+
+@keyframes sfxVaultLock {
+  0%, 100% { transform: scale(1.04) translate3d(0, 0, 0); }
+  50% { transform: scale(1.09) translate3d(0.7%, -0.7%, 0) rotate(0.4deg); }
+}
+
+@keyframes sfxAuraPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.82; }
+}
+
+@keyframes sfxSpecularSweep {
+  0% { transform: translate3d(-115%, 0, 0); opacity: 0; }
+  12% { opacity: 1; }
+  45% { transform: translate3d(135%, 0, 0); opacity: 1; }
+  46%, 100% { transform: translate3d(135%, 0, 0); opacity: 0; }
+}
+
+.sfx-anim-kenBurns { animation: sfxKenBurns 14s ease-in-out infinite; }
+.sfx-anim-float { animation: sfxFloat 12s ease-in-out infinite; }
+.sfx-anim-panRight { animation: sfxPanRight 15s ease-in-out infinite; }
+.sfx-anim-panLeft { animation: sfxPanLeft 13s ease-in-out infinite; }
+.sfx-anim-orbitPulse { animation: sfxOrbitPulse 16s ease-in-out infinite; }
+.sfx-anim-cinematicParallax { animation: sfxCinematicParallax 18s ease-in-out infinite; }
+.sfx-anim-horizonSweep { animation: sfxHorizonSweep 17s ease-in-out infinite; }
+.sfx-anim-prismBreathe { animation: sfxPrismBreathe 11s ease-in-out infinite; }
+.sfx-anim-auroraDrift { animation: sfxAuroraDrift 19s ease-in-out infinite; }
+.sfx-anim-vaultLockSpin { animation: sfxVaultLock 15s ease-in-out infinite; }
+.sfx-anim-prismPulse { animation: sfxPrismBreathe 13s ease-in-out infinite; }
+.sfx-anim-aura { animation: sfxAuraPulse 6.5s ease-in-out infinite; }
+.sfx-anim-specular { animation: sfxSpecularSweep 10s ease-in-out infinite; }
+
+.sfx-gpu-layer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: layout paint;
+}
+
+html.sfx-eco-mode .sfx-anim-kenBurns,
+html.sfx-eco-mode .sfx-anim-float,
+html.sfx-eco-mode .sfx-anim-panRight,
+html.sfx-eco-mode .sfx-anim-panLeft,
+html.sfx-eco-mode .sfx-anim-orbitPulse,
+html.sfx-eco-mode .sfx-anim-cinematicParallax,
+html.sfx-eco-mode .sfx-anim-horizonSweep,
+html.sfx-eco-mode .sfx-anim-prismBreathe,
+html.sfx-eco-mode .sfx-anim-auroraDrift,
+html.sfx-eco-mode .sfx-anim-vaultLockSpin,
+html.sfx-eco-mode .sfx-anim-prismPulse,
+html.sfx-eco-mode .sfx-anim-aura,
+html.sfx-eco-mode .sfx-anim-specular {
+  animation-play-state: paused !important;
+}
+
+.sfx-section-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
+}
+

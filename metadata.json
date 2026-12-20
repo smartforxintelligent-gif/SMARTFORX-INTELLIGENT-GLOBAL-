@@ -1,0 +1,6 @@
+{
+  "name": "SMARTFORX INTELLIGENT",
+  "description": "The Self-Optimizing Enterprise AI Operating System — predictive risk intelligence, autonomous operations, and global command infrastructure powered by OMNI CORE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
